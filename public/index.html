@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TinyUrl - Shorten Your Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-link"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+                <h1>TinyUrl</h1>
+            </div>
+            <p class="tagline">Simple, fast, and secure link shortening.</p>
+        </header>
+
+        <main class="app-main">
+            <section class="shortener-section">
+                <form id="shorten-form" class="shorten-form">
+                    <div class="input-group">
+                        <input type="url" id="url-input" placeholder="Paste your long URL here..." required>
+                        <button type="submit" id="submit-btn">
+                            <span class="btn-text">Shorten</span>
+                            <span class="loader"></span>
+                        </button>
+                    </div>
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </section>
+
+            <section class="links-section">
+                <div class="section-header">
+                    <h2>Your Links</h2>
+                    <div class="controls">
+                        <input type="text" id="search-input" placeholder="Search links...">
+                        <select id="sort-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="clicks">Most Clicks</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="links-table">
+                        <thead>
+                            <tr>
+                                <th>Original URL</th>
+                                <th>Short URL</th>
+                                <th>Clicks</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="links-body">
+                            <!-- Links will be injected here -->
+                        </tbody>
+                    </table>
+                    <div id="empty-state" class="empty-state hidden">
+                        <p>No links found. Create one above!</p>
+                    </div>
+                    <div id="loading-state" class="loading-state hidden">
+                        <div class="spinner"></div>
+                    </div>
+                    <div id="error-state" class="error-state hidden">
+                        <p>Failed to load links. <button id="retry-btn">Retry</button></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>&copy; 2025 TinyUrl. All rights reserved.</p>
+        </footer>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
